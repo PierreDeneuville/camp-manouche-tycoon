@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camp Manouche Tycoon</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Cinzel:wght@400;600&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header avec stats principales -->
+        <header class="game-header">
+            <div class="camp-title">
+                <h1>🎪 Camp Manouche Tycoon</h1>
+                <p class="subtitle">Construis ton empire depuis les roulottes</p>
+            </div>
+            
+            <div class="main-stats">
+                <!-- Ressources principales -->
+                <div class="stat-item">
+                    <span class="stat-icon">💰</span>
+                    <span class="stat-label">Euros</span>
+                    <span class="stat-value" id="euros">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">⭐</span>
+                    <span class="stat-label">Réputation</span>
+                    <span class="stat-value" id="reputation">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">🔧</span>
+                    <span class="stat-label">Matériaux</span>
+                    <span class="stat-value" id="materials">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-icon">👥</span>
+                    <span class="stat-label">Population</span>
+                    <span class="stat-value" id="population">1</span>
+                </div>
+                
+                <!-- Ressources avancées -->
+                <div class="stat-item advanced-resource" style="display:none;">
+                    <span class="stat-icon">🎭</span>
+                    <span class="stat-label">Influence</span>
+                    <span class="stat-value" id="influence">0</span>
+                </div>
+                <div class="stat-item advanced-resource" style="display:none;">
+                    <span class="stat-icon">🎨</span>
+                    <span class="stat-label">Savoir-faire</span>
+                    <span class="stat-value" id="savoir-faire">0</span>
+                </div>
+                <div class="stat-item advanced-resource" style="display:none;">
+                    <span class="stat-icon">🤝</span>
+                    <span class="stat-label">Contacts</span>
+                    <span class="stat-value" id="contacts">0</span>
+                </div>
+                <div class="stat-item advanced-resource" style="display:none;">
+                    <span class="stat-icon">👑</span>
+                    <span class="stat-label">Prestige</span>
+                    <span class="stat-value" id="prestige">0</span>
+                </div>
+            </div>
+            
+            <div class="passive-income">
+                <span>💸 Revenus/sec: <span id="income-per-second">0.0</span>€</span>
+            </div>
+        </header>
+
+        <div class="game-content">
+            <!-- Zone de visualisation du camp -->
+            <div class="camp-view">
+                <h2>🏕️ Votre Campement</h2>
+                <div class="camp-grid" id="camp-grid">
+                    <!-- Les spots seront créés dynamiquement -->
+                </div>
+                
+                <div class="camp-stats">
+                    <p><strong>Niveau:</strong> <span id="camp-level">1</span> | <strong>Capacité:</strong> <span id="camp-capacity">1</span></p>
+                </div>
+            </div>
+
+            <!-- Colonne droite avec actions et upgrades -->
+            <div class="right-column">
+                <!-- Actions manuelles -->
+                <div class="manual-actions">
+                <h2>🤏 Petites Combines</h2>
+                <div class="actions-grid">
+                    <button class="action-btn" id="pickpocket" data-action="pickpocket">
+                        <span class="action-icon">🤏</span>
+                        <div class="action-info">
+                            <h3>Vol à l'étalage</h3>
+                            <p>+2-8€ par clic</p>
+                            <small>Risqué mais rentable</small>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" id="scavenging" data-action="scavenging">
+                        <span class="action-icon">♻️</span>
+                        <div class="action-info">
+                            <h3>Récup ferraille</h3>
+                            <p>+1-3 matériaux</p>
+                            <small>Travail honnête</small>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn" id="begging" data-action="begging">
+                        <span class="action-icon">🙏</span>
+                        <div class="action-info">
+                            <h3>Mendicité</h3>
+                            <p>+1-4€ par clic</p>
+                            <small>Peu mais sûr</small>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn locked" id="fighting" data-action="fighting">
+                        <span class="action-icon">👊</span>
+                        <div class="action-info">
+                            <h3>Bagarre clandestine</h3>
+                            <p>+5-15€ + réputation</p>
+                            <small>Débloqué à 50 réputation</small>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn locked" id="smuggling" data-action="smuggling">
+                        <span class="action-icon">📦</span>
+                        <div class="action-info">
+                            <h3>Contrebande</h3>
+                            <p>+10-25€</p>
+                            <small>Débloqué à 100 réputation</small>
+                        </div>
+                    </button>
+                    
+                    <!-- Nouvelles actions avancées -->
+                    <button class="action-btn locked" id="musicStreet" data-action="musicStreet">
+                        <span class="action-icon">🎵</span>
+                        <div class="action-info">
+                            <h3>Musique de rue</h3>
+                            <p>+1-3 Savoir-faire, +3-8€</p>
+                            <small>Débloqué à 150 réputation</small>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn locked" id="networkBuilding" data-action="networkBuilding">
+                        <span class="action-icon">🤝</span>
+                        <div class="action-info">
+                            <h3>Créer des contacts</h3>
+                            <p>+1-2 Contacts, +1 Influence</p>
+                            <small>Débloqué à 200 réputation</small>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn locked" id="fortuneTelling" data-action="fortuneTelling">
+                        <span class="action-icon">🔮</span>
+                        <div class="action-info">
+                            <h3>Dire la bonne aventure</h3>
+                            <p>+5-15€, +1-3 Influence, +1 Contact</p>
+                            <small>Débloqué à 250 réputation</small>
+                        </div>
+                    </button>
+                    
+                    <button class="action-btn locked" id="horseTrading" data-action="horseTrading">
+                        <span class="action-icon">🐎</span>
+                        <div class="action-info">
+                            <h3>Maquignonnage</h3>
+                            <p>+20-50€, +1-2 Prestige, ±Matériaux</p>
+                            <small>Débloqué à 300 réputation</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Améliorations et automatisation -->
+            <div class="upgrades">
+                <h2>🛠️ Développement du Camp</h2>
+                
+                <!-- Onglets -->
+                <div class="upgrade-tabs">
+                    <button class="tab-btn active" data-tab="buildings">🏠 Base</button>
+                    <button class="tab-btn" data-tab="advanced">🎯 Avancé</button>
+                    <button class="tab-btn" data-tab="automation">⚙️ Auto</button>
+                    <button class="tab-btn" data-tab="prestige">🌟 Prestige</button>
+                </div>
+
+                <!-- Contenu des onglets -->
+                <div class="tab-content active" id="buildings-tab">
+                    <div class="upgrades-grid">
+                        <div class="upgrade-item">
+                            <div class="upgrade-icon">🚐</div>
+                            <div class="upgrade-info">
+                                <h3>Nouvelle Caravane</h3>
+                                <p>+1 capacité population</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">100</span></span>
+                                    <span>🔧 <span class="cost" data-cost-type="materials">25</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn" id="buy-caravan">Acheter</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🎪</div>
+                            <div class="upgrade-info">
+                                <h3>Chapiteau Spectacles</h3>
+                                <p>Génère 2€/sec automatiquement</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">500</span></span>
+                                    <span>🔧 <span class="cost" data-cost-type="materials">100</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 3 requis</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🛠️</div>
+                            <div class="upgrade-info">
+                                <h3>Atelier Artisanal</h3>
+                                <p>Fabrique des paniers (+5€/sec)</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">800</span></span>
+                                    <span>🔧 <span class="cost" data-cost-type="materials">200</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Chapiteau requis</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onglet Avancé -->
+                <div class="tab-content" id="advanced-tab">
+                    <div class="upgrades-grid">
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🎼</div>
+                            <div class="upgrade-info">
+                                <h3>École de Musique</h3>
+                                <p>+3€/sec, génère savoir-faire</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">3000</span></span>
+                                    <span>🔧 <span class="cost" data-cost-type="materials">200</span></span>
+                                    <span>🎨 <span class="cost" data-cost-type="savoirFaire">50</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 6 requis</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">💼</div>
+                            <div class="upgrade-info">
+                                <h3>Bureau de Courtage</h3>
+                                <p>+8€/sec, génère contacts & influence</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">8000</span></span>
+                                    <span>🎭 <span class="cost" data-cost-type="influence">25</span></span>
+                                    <span>🤝 <span class="cost" data-cost-type="contacts">30</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 7 requis</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🎉</div>
+                            <div class="upgrade-info">
+                                <h3>Salle des Fêtes</h3>
+                                <p>+15€/sec, génère influence (coût: 2€/sec)</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">12000</span></span>
+                                    <span>🔧 <span class="cost" data-cost-type="materials">400</span></span>
+                                    <span>🎨 <span class="cost" data-cost-type="savoirFaire">100</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 8 requis</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">⚒️</div>
+                            <div class="upgrade-info">
+                                <h3>Forge Artisanale</h3>
+                                <p>+12€/sec, convertit matériaux</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">6000</span></span>
+                                    <span>🔧 <span class="cost" data-cost-type="materials">300</span></span>
+                                    <span>🎨 <span class="cost" data-cost-type="savoirFaire">75</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 6 requis</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🕵️</div>
+                            <div class="upgrade-info">
+                                <h3>Réseau de Contrebande</h3>
+                                <p>+40€/sec, événements risqués</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">20000</span></span>
+                                    <span>⭐ <span class="cost" data-cost-type="reputation">100</span></span>
+                                    <span>🤝 <span class="cost" data-cost-type="contacts">50</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 10 requis</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🐴</div>
+                            <div class="upgrade-info">
+                                <h3>Manège Équestre</h3>
+                                <p>+30€/sec, génère prestige</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">25000</span></span>
+                                    <span>🔧 <span class="cost" data-cost-type="materials">600</span></span>
+                                    <span>👑 <span class="cost" data-cost-type="prestige">20</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 12 requis</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🔮</div>
+                            <div class="upgrade-info">
+                                <h3>Consultation Voyante</h3>
+                                <p>+5€/sec, influence & contacts</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">4000</span></span>
+                                    <span>🎭 <span class="cost" data-cost-type="influence">40</span></span>
+                                    <span>🎨 <span class="cost" data-cost-type="savoirFaire">60</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 7 requis</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🛒</div>
+                            <div class="upgrade-info">
+                                <h3>Marché aux Puces</h3>
+                                <p>+10€/sec, bonus récup matériaux</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">7000</span></span>
+                                    <span>🤝 <span class="cost" data-cost-type="contacts">35</span></span>
+                                    <span>🔧 <span class="cost" data-cost-type="materials">250</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 6 requis</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="automation-tab">
+                    <div class="upgrades-grid">
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🎵</div>
+                            <div class="upgrade-info">
+                                <h3>Orchestre Manouche</h3>
+                                <p>Automatise les spectacles (+10€/sec)</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">2000</span></span>
+                                    <span>⭐ <span class="cost" data-cost-type="reputation">50</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Chapiteau requis</button>
+                        </div>
+                        
+                        <div class="upgrade-item locked">
+                            <div class="upgrade-icon">🔧</div>
+                            <div class="upgrade-info">
+                                <h3>Garage Automobile</h3>
+                                <p>Répare les voitures (+25€/sec)</p>
+                                <div class="upgrade-cost">
+                                    <span>💰 <span class="cost" data-cost-type="euros">5000</span></span>
+                                    <span>🔧 <span class="cost" data-cost-type="materials">500</span></span>
+                                </div>
+                            </div>
+                            <button class="buy-btn disabled">Niveau 5 requis</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="prestige-tab">
+                    <div class="prestige-info">
+                        <h3>🌟 Nouveau Territoire</h3>
+                        <p>Recommence avec des bonus permanents</p>
+                        <div class="prestige-benefits">
+                            <p>• +50% revenus de base</p>
+                            <p>• +25% vitesse de construction</p>
+                            <p>• Déblocage d'activités spéciales</p>
+                        </div>
+                        <button class="prestige-btn disabled" id="prestige-btn">
+                            Requis: 50,000€ total généré
+                        </button>
+                    </div>
+                </div>
+                <!-- Fin upgrades -->
+                </div>
+                <!-- Fin right-column -->
+            </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="notifications" id="notifications"></div>
+        
+        <!-- Modal offline gains -->
+        <div class="modal" id="offline-modal">
+            <div class="modal-content">
+                <h2>🎉 Revenus hors ligne!</h2>
+                <p>Pendant votre absence, votre camp a généré:</p>
+                <div class="offline-gains">
+                    <span class="gain-amount" id="offline-euros">0€</span>
+                </div>
+                <button class="claim-btn" id="claim-offline">Récupérer</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
